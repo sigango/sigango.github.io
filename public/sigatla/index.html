@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sigatla · A 3D map of study notes from papers and slides</title>
+<meta name="description" content="Sigatla is an open-source tool that turns research papers and lecture slides into an interactive 3D map of linked study notes, written by your own AI assistant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigango.github.io/sigatla/">
+<meta property="og:title" content="Sigatla · A 3D map of study notes from papers and slides">
+<meta property="og:description" content="An open-source tool that turns papers and lecture slides into an interactive 3D map of linked study notes.">
+<meta property="og:image" content="https://sigango.github.io/sigatla/img/map-3d.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a12'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' fill='none' stroke='%23c9cfe0' stroke-opacity='.55' stroke-width='2' transform='rotate(-18 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23efe6cf'/%3E%3Ccircle cx='52' cy='24' r='4.5' fill='%23f2b35b'/%3E%3Ccircle cx='13' cy='39' r='3.5' fill='%2346c9bc'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Orbitron:wght@600;700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Same tokens and type as the Sigatla page template (night background). */
+:root{
+  --bg:#070a12; --bg-2:#0c1120; --panel:#10162a; --panel-2:#161e36; --line:#222b44; --line-2:#33405f;
+  --fg:#e8ebf3; --muted:#9aa4bb; --faint:#68738c; --strong:#fff; --accent:#efe6cf; --link:#8fc6ff;
+  --primary-bg:#efe6cf; --primary-fg:#14161c;
+  --p1:#f2b35b; --p2:#46c9bc; --p3:#ff806f; --p4:#a993f7; --p5:#7cc4ff; --p6:#ec8fd9;
+  --r-evidence:#5fe08a; --r-tension:#ff5c93; --r-method:#5aa9ff; --r-context:#f3d36b; --r-structure:#a3acc2;
+  --f-brand:"Orbitron", "Space Grotesk", sans-serif;
+  --f-display:"Space Grotesk", "Inter", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-read:"Public Sans", "Inter", system-ui, sans-serif;
+  --f-mono:"DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --wrap:1120px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(55% 42% at 18% 6%,rgba(122,86,216,.22),transparent 70%),
+    radial-gradient(45% 38% at 88% 24%,rgba(70,201,188,.08),transparent 72%),
+    radial-gradient(120% 95% at 50% 18%,#0e1636 0%,#070b1c 46%,#03050c 100%)}
+.sky::before,.sky::after{content:"";position:absolute;inset:0}
+.sky::before{opacity:.75;background-size:440px 440px;background-image:
+  radial-gradient(1px 1px at 30px 40px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 190px 120px,#cfe0ff 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 322px 262px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 110px 330px,#ffe9c7 50%,transparent 51%),
+  radial-gradient(1px 1px at 402px 34px,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 260px 398px,#cfe0ff 50%,transparent 51%)}
+.sky::after{opacity:.4;background-size:290px 290px;background-image:
+  radial-gradient(1px 1px at 60px 210px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 230px 70px,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 150px 160px,#ffe9c7 50%,transparent 51%)}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+
+/* top bar, as in the app */
+.bar{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg-2) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;color:var(--fg);min-width:0}
+.brand b{font:700 17px/1.1 var(--f-brand);letter-spacing:1.6px;text-transform:uppercase}
+.brand span{font:11px/1.3 var(--f-display);color:var(--muted);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:8px;margin-left:auto;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:500 13px var(--f-display);letter-spacing:.2px;white-space:nowrap;color:var(--fg);text-decoration:none}
+.btn:hover{border-color:var(--line-2);background:var(--panel-2)}
+.btn.primary{background:var(--primary-bg);color:var(--primary-fg);border-color:var(--primary-bg);font-weight:600}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.lg{padding:11px 18px;font-size:15px;border-radius:10px}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media (max-width:640px){ .nav .opt{display:none} .brand span{display:none} }
+
+/* hero */
+.hero{position:relative;text-align:center;padding:64px 0 8px}
+.mark{position:relative;isolation:isolate}
+.orbits{position:absolute;left:50%;top:50%;width:min(1000px,150vw);transform:translate(-50%,-50%);opacity:.45;pointer-events:none;z-index:-1}
+.pill{display:inline-flex;gap:2px;flex-wrap:wrap;justify-content:center;background:color-mix(in srgb,var(--panel) 86%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px}
+.pill span{display:flex;align-items:center;gap:6px;padding:5px 10px;font:500 11px/1.2 var(--f-display);letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;flex:none}
+.wordmark{font:700 clamp(44px,9vw,92px)/1 var(--f-brand);letter-spacing:.12em;margin:26px 0 14px;padding-left:.12em;color:var(--strong);text-shadow:0 0 42px rgba(239,230,207,.18)}
+.hero h1{font:600 clamp(23px,3.4vw,36px)/1.22 var(--f-display);letter-spacing:-.2px;margin:0 auto;max-width:26ch;text-wrap:balance}
+.lead{color:var(--muted);font-size:17px;max-width:64ch;margin:18px auto 0;text-wrap:pretty}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.shot{margin:46px auto 0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--bg-2);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 120px rgba(124,196,255,.07)}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--faint);max-width:76ch;margin:12px auto 0;text-wrap:pretty}
+
+/* sections */
+section{padding:80px 0 0}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 11px var(--f-display);letter-spacing:.8px;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
+h2{font:600 clamp(24px,3vw,32px)/1.2 var(--f-display);letter-spacing:-.2px;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 28px;text-wrap:pretty}
+h3{font:600 19px/1.3 var(--f-display);margin:0 0 8px}
+.tag{display:inline-flex;align-items:center;gap:6px;font:11px/1 var(--f-display);letter-spacing:.5px;text-transform:uppercase;border:1px solid var(--line-2);border-radius:5px;padding:5px 7px;color:var(--muted);margin-bottom:12px}
+.tag i{width:8px;height:8px;border-radius:50%}
+.panel{background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:14px}
+
+.idea{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.idea .panel{padding:20px}
+.idea .panel p{margin:0;color:var(--muted);font-size:14.5px}
+.glyph{width:40px;height:40px;margin-bottom:12px;display:block}
+
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.use{overflow:hidden;display:flex;flex-direction:column}
+.use .body{padding:22px 22px 20px;flex:1}
+.use p{margin:0 0 10px;font-family:var(--f-read)}
+.use ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.use li{margin:3px 0}
+.use figure{margin:0;border-top:1px solid var(--line)}
+.use figure img{display:block;width:100%;height:auto}
+.use figcaption{font-size:12.5px;color:var(--faint);padding:9px 14px 12px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}
+.steps li{padding:18px}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;font:500 14px var(--f-mono);color:var(--c);border:1px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 30%,transparent)}
+.steps b{font:600 16px/1.35 var(--f-display);display:block;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted);font-size:14.5px}
+.aside{margin-top:16px;padding:14px 16px;font-size:14px;color:var(--muted)}
+
+.wide{margin:0 0 20px;overflow:hidden}
+.wide img{display:block;width:100%;height:auto}
+.wide figcaption{font-size:12.5px;color:var(--faint);padding:9px 14px 12px;border-top:1px solid var(--line)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.feat{padding:20px}
+.feat h3{font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--fg)}
+.ln{width:18px;height:3px;border-radius:2px;flex:none;background:var(--c);position:relative}
+.ln::after{content:"";position:absolute;right:-3px;top:-3px;border:4.5px solid transparent;border-left:6px solid var(--c);border-right:0}
+.lbl{display:inline-flex;align-items:center;gap:5px;font:500 11.5px/1.25 var(--f-body);background:rgba(9,13,26,.76);border:1px solid rgba(255,255,255,.1);padding:2px 7px 2px 6px;border-radius:6px}
+.lbl i{width:7px;height:7px;border-radius:2px}
+
+.end{margin-top:80px;padding:36px 28px;text-align:center}
+.end h2{margin-bottom:10px}
+.end p{color:var(--muted);max-width:60ch;margin:0 auto 22px}
+footer{margin-top:72px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg-2) 70%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px;font-size:13.5px;color:var(--muted)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sigatla, back to top"><b>Sigatla</b><span>A map of notes from papers and slides</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="btn opt" href="#idea">Idea</a>
+      <a class="btn opt" href="#uses">Uses</a>
+      <a class="btn opt" href="#how">How it works</a>
+      <a class="btn primary" href="https://github.com/sigango/Sigatla"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="pill" aria-label="What Sigatla works with">
+        <span><i style="background:var(--p1)"></i>Research papers</span>
+        <span><i style="background:var(--p2)"></i>Lecture slides</span>
+        <span><i style="background:var(--p4)"></i>Your AI assistant</span>
+      </div>
+      <div class="mark">
+        <svg class="orbits" viewBox="0 0 1000 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".45" stop-color="#efe6cf" stop-opacity=".85"/><stop offset="1" stop-color="#efe6cf" stop-opacity="0"/></radialGradient>
+            <path id="o1" d="M320,160 a180,40 0 1,0 360,0 a180,40 0 1,0 -360,0"/>
+            <path id="o2" d="M195,160 a305,62 0 1,0 610,0 a305,62 0 1,0 -610,0"/>
+            <path id="o3" d="M60,160 a440,82 0 1,0 880,0 a440,82 0 1,0 -880,0"/>
+          </defs>
+          <g fill="none" stroke="#9aa4bb" stroke-opacity=".22" stroke-width="1">
+            <use href="#o1"/><use href="#o2"/><use href="#o3" stroke-dasharray="2 6"/>
+          </g>
+          <circle cx="500" cy="160" r="46" fill="url(#sun)" opacity=".5"/>
+          <circle r="7" fill="#f2b35b"><animateMotion dur="40s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+          <circle r="5" fill="#46c9bc"><animateMotion dur="40s" begin="-20s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+          <circle r="8" fill="#a993f7"><animateMotion dur="70s" begin="-12s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle>
+          <circle r="5.5" fill="#ff806f"><animateMotion dur="70s" begin="-47s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle>
+          <circle r="6.5" fill="#7cc4ff"><animateMotion dur="110s" begin="-30s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+          <circle r="5" fill="#ec8fd9"><animateMotion dur="110s" begin="-82s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+        </svg>
+        <p class="wordmark">Sigatla</p>
+      </div>
+      <h1>A 3D map of study notes, made from your papers and lecture slides</h1>
+      <p class="lead">Sigatla is an open-source tool that turns PDFs into an atlas of linked notes. An AI assistant reads each
+        source and writes notes on its concepts, methods, formulas, results, and limitations. Sigatla links the notes so
+        that every connection says why two ideas are related.</p>
+      <div class="cta">
+        <a class="btn primary lg" href="https://github.com/sigango/Sigatla">View on GitHub</a>
+        <a class="btn lg" href="#uses">See how it is used</a>
+      </div>
+      <figure style="margin:0">
+        <div class="shot"><img src="img/map-3d.jpg" width="1600" height="1000" alt="A Sigatla atlas in 3D: seven lecture planets, each surrounded by its notes, around a central question shown as the sun."></div>
+        <figcaption class="cap">An atlas of a seven-lecture Robot Learning course: 460 notes and 1,444 links, written in Vietnamese.
+          Each lecture is a planet, its notes orbit it, and the central question of the course is the sun.</figcaption>
+      </figure>
+    </div>
+
+    <section id="idea" aria-labelledby="idea-h">
+      <p class="eyebrow">The idea</p>
+      <h2 id="idea-h">Keep the connections that linear notes lose</h2>
+      <p class="sub">A course or a reading list is a set of PDFs that depend on each other. A formula from lecture 2 returns in
+        lecture 6, one paper's method is another paper's baseline, and a limitation on one slide motivates the next
+        chapter. Notes kept file by file lose these links. Sigatla keeps them as a map.</p>
+      <div class="idea">
+        <div class="panel">
+          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#f2b35b"/><ellipse cx="20" cy="20" rx="17" ry="6" fill="none" stroke="#f2b35b" stroke-opacity=".6" stroke-width="1.5" transform="rotate(-18 20 20)"/></svg>
+          <h3>Each source is a planet</h3>
+          <p>A paper or a lecture deck becomes a planet with its own color, and its notes orbit it.</p>
+        </div>
+        <div class="panel">
+          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="13" height="9" rx="2.5" fill="#46c9bc"/><rect x="22" y="9" width="13" height="9" rx="2.5" fill="#a993f7"/><rect x="5" y="22" width="13" height="9" rx="2.5" fill="#ff806f"/><rect x="22" y="22" width="13" height="9" rx="2.5" fill="#7cc4ff"/></svg>
+          <h3>Notes have a structure</h3>
+          <p>Concepts, methods, formulas, design choices, results, limitations, examples, and related work, each with the
+            sections it needs and the pages or slides it comes from.</p>
+        </div>
+        <div class="panel">
+          <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="28" r="4.5" fill="#efe6cf"/><circle cx="32" cy="12" r="4.5" fill="#efe6cf"/><path d="M12 25.5 L27.5 14.5" stroke="#5fe08a" stroke-width="2.2"/><path d="M27.5 14.5 l-6.2 1.2 l3.4 4.6z" fill="#5fe08a"/></svg>
+          <h3>Every link has a reason</h3>
+          <p>A link carries a relation, such as uses, extends, or limits, and one or two sentences on why it holds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uses" aria-labelledby="uses-h">
+      <p class="eyebrow">Two ways to use it</p>
+      <h2 id="uses-h">For a research field or for a course</h2>
+      <p class="sub">The same tool serves a reading list and a semester of slides. In both cases the notes stay faithful to the
+        source: numbers come only from the PDF, and anything the assistant adds is marked as its own interpretation.</p>
+      <div class="uses">
+        <article class="use panel">
+          <div class="body">
+            <span class="tag"><i style="background:var(--p5)"></i>Research</span>
+            <h3>Build a map of the papers you read</h3>
+            <p>Each paper becomes a planet. Its notes cover the method, the formulas, the design choices, the results with
+              the numbers as reported, the limitations, and the works it cites.</p>
+            <ul>
+              <li>A cited work has one id across the atlas, so papers that build on the same work meet there.</li>
+              <li>A connecting step names the central question and the concepts the papers share.</li>
+              <li>Pick two ideas and Sigatla traces the chain of relations between them, with each step explained.</li>
+            </ul>
+          </div>
+          <figure>
+            <img src="img/path.jpg" width="1600" height="1000" loading="lazy" alt="A path panel listing four explained steps from an optimal control note to a model learning note.">
+            <figcaption>A four-step path from the LQR system (optimal control) to Deep Lagrangian Networks (model learning).</figcaption>
+          </figure>
+        </article>
+        <article class="use panel">
+          <div class="body">
+            <span class="tag"><i style="background:var(--p1)"></i>Study</span>
+            <h3>Learn a course from its slides</h3>
+            <p>Each lecture becomes a planet. Every slide is kept as an image next to the notes that use it, and build-up
+              steps are merged into one slide.</p>
+            <ul>
+              <li>Formulas come with every symbol explained and the reason for their form.</li>
+              <li>Each note ends with two to four review questions, for an exam or an oral defense.</li>
+              <li>Ask Claude about the note you are reading, and open the atlas on your phone.</li>
+            </ul>
+          </div>
+          <figure>
+            <img src="img/note-panel.jpg" width="1600" height="1000" loading="lazy" alt="A note open in the side panel with its definition, typeset formulas, and how each lecture uses it.">
+            <figcaption>A concept shared by several lectures, with how each lecture uses it.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">The tool does the mechanical work; your assistant reads</h2>
+      <p class="sub">Sigatla extracts, checks, and builds. The reading happens in the AI assistant you already use, such as
+        Claude Code, Codex, or Cursor, so no API key is needed.</p>
+      <ol class="steps">
+        <li class="panel" style="--c:var(--p1)"><b>Extract</b><p>Sigatla pulls the page text, figures, tables, and slide images out of each PDF.</p></li>
+        <li class="panel" style="--c:var(--p2)"><b>Read</b><p>For each source it writes a reading pack with the whole task, and the assistant writes the notes from it.</p></li>
+        <li class="panel" style="--c:var(--p4)"><b>Check</b><p>Sigatla validates the notes, their figures, and their links, and the assistant fixes what it reports.</p></li>
+        <li class="panel" style="--c:var(--p5)"><b>Connect and build</b><p>The sources are linked through a central question and shared concepts, and the atlas is built as one web page.</p></li>
+      </ol>
+      <div class="aside panel">Each reading job is small and meant for a fresh assistant, and slides that need to be seen are
+        shown four to an image, so reading a whole course stays affordable in tokens.</div>
+    </section>
+
+    <section id="atlas" aria-labelledby="atlas-h">
+      <p class="eyebrow">Inside the atlas</p>
+      <h2 id="atlas-h">What the page lets you do</h2>
+      <p class="sub">The atlas is one static web page, built from the notes and opened in a browser.</p>
+      <figure class="wide panel">
+        <img src="img/map-2d.jpg" width="1600" height="1000" loading="lazy" alt="The Robot Learning atlas in the flat 2D view, with note labels and a minimap.">
+        <figcaption>The same atlas in the flat view, used for reading.</figcaption>
+      </figure>
+      <div class="feats">
+        <div class="feat panel">
+          <h3>Read structured notes</h3>
+          <p>Formulas are typeset, figures and slides sit next to the notes that use them, and each note cites its pages.</p>
+          <div class="row"><span class="lbl"><i style="background:var(--p1)"></i>Formula</span><span class="lbl"><i style="background:var(--p2)"></i>Method</span><span class="lbl"><i style="background:var(--p3)"></i>Result</span><span class="lbl"><i style="background:var(--p4)"></i>Limitation</span></div>
+        </div>
+        <div class="feat panel">
+          <h3>Follow relations you can read</h3>
+          <p>Colors group the relations, and clicking a link opens the note that explains it.</p>
+          <div class="row"><span class="chip"><span class="ln" style="--c:var(--r-evidence)"></span>Supports</span><span class="chip"><span class="ln" style="--c:var(--r-tension)"></span>Limits</span><span class="chip"><span class="ln" style="--c:var(--r-method)"></span>Uses</span><span class="chip"><span class="ln" style="--c:var(--r-context)"></span>Motivates</span></div>
+        </div>
+        <div class="feat panel">
+          <h3>Move between 3D and a flat map</h3>
+          <p>Fly between planets in 3D, or read in a flat view with a minimap. Search and a table of contents find any note.</p>
+        </div>
+        <div class="feat panel">
+          <h3>Ask questions</h3>
+          <p>Ask Claude about a note, a link, or a path, with that context attached to the question.</p>
+        </div>
+        <div class="feat panel">
+          <h3>English or Vietnamese</h3>
+          <p>Notes are written in the language of the project, with technical terms kept as they are, and the interface follows.</p>
+        </div>
+        <div class="feat panel">
+          <h3>Grows with the course</h3>
+          <p>Notes are plain JSON files. Add a lecture or a paper later, and the connecting step links it to what is already there.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="end panel">
+      <h2>Open source</h2>
+      <p>Sigatla is released under the MIT license. The code, the guide for AI assistants, and a small example project are on
+        GitHub, with instructions for installing it and reading a first deck.</p>
+      <a class="btn primary lg" href="https://github.com/sigango/Sigatla">View Sigatla on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sigatla is open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/sigango/Sigatla">GitHub</a>
+      <a href="https://github.com/sigango/Sigatla/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="/">sigango</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const s = document.querySelector(".orbits"); if (s && s.pauseAnimations) s.pauseAnimations();
+}
+</script>
+</body>
+</html>
