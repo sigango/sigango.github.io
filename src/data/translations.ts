@@ -10,6 +10,7 @@ export interface Translations {
     research: string;
     skills: string;
     aiLab: string;
+    christmas: string;
     contact: string;
   };
   // Hero
@@ -175,6 +176,7 @@ const en: Translations = {
     research: 'Research',
     skills: 'Skills',
     aiLab: 'AI Lab',
+    christmas: 'Christmas',
     contact: 'Contact',
   },
   hero: {
@@ -323,6 +325,7 @@ const de: Translations = {
     research: 'Forschung',
     skills: 'Kompetenzen',
     aiLab: 'KI-Labor',
+    christmas: 'Weihnachten',
     contact: 'Kontakt',
   },
   hero: {

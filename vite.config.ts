@@ -9,11 +9,13 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     rollupOptions: {
+      input: ['index.html', 'christmas/index.html'],
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
-          'vendor-motion': ['motion'],
+        // React gets its own file, so that /christmas does not load three.js.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\/|commonjsHelpers/.test(id)) return 'vendor-react';
+          if (/node_modules\/(three|@react-three)\//.test(id)) return 'vendor-three';
+          if (/node_modules\/(motion|motion-dom|motion-utils|framer-motion)\//.test(id)) return 'vendor-motion';
         },
       },
     },

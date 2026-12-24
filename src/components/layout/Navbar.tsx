@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FiSun, FiMoon, FiMenu, FiX, FiGlobe, FiFileText, FiBox } from 'react-icons/fi';
+import { TbChristmasTree } from 'react-icons/tb';
 import { useLanguage } from '../../hooks/useLanguage';
 import { ViewMode } from '../../hooks/useViewMode';
 
@@ -75,6 +76,18 @@ export function Navbar({ isDark, toggleTheme, viewMode, toggleViewMode }: Navbar
                 </a>
               ))}
 
+            {/* Christmas page */}
+            <a
+              href="/christmas/"
+              aria-label={t.nav.christmas}
+              title={t.nav.christmas}
+              className={`hidden min-[1120px]:block p-2 rounded-lg transition-colors duration-200 ${
+                isDark ? 'text-emerald-400 hover:bg-white/10' : 'text-emerald-700 hover:bg-emerald-50'
+              }`}
+            >
+              <TbChristmasTree size={18} />
+            </a>
+
             {/* Mode Switcher Pill */}
             <button
               onClick={toggleViewMode}
@@ -130,6 +143,14 @@ export function Navbar({ isDark, toggleTheme, viewMode, toggleViewMode }: Navbar
 
           {/* Mobile Right Controls */}
           <div className="flex lg:hidden items-center gap-1.5">
+            <a
+              href="/christmas/"
+              aria-label={t.nav.christmas}
+              className={`p-1.5 rounded-lg ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}
+            >
+              <TbChristmasTree size={17} />
+            </a>
+
             <button
               onClick={toggleViewMode}
               className={`px-2 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 border ${
