@@ -53,7 +53,7 @@ export interface CodePanelHandle {
   follow: (clock: number, fps: number) => void;
 }
 
-export const CodePanel = forwardRef<CodePanelHandle, { credit: string }>(function CodePanel({ credit }, ref) {
+export const CodePanel = forwardRef<CodePanelHandle>(function CodePanel(_, ref) {
   const room = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
@@ -94,17 +94,6 @@ export const CodePanel = forwardRef<CodePanelHandle, { credit: string }>(functio
           <div className="relative">{listing}</div>
         </div>
       </div>
-      <p className="border-t border-slate-800 px-4 py-2 font-sans text-xs text-slate-400">
-        {credit}{' '}
-        <a
-          href="https://www.instagram.com/reel/DfoWsojSWA2/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-slate-200 underline decoration-slate-600 underline-offset-4 hover:text-white"
-        >
-          @dwcminh.ascii
-        </a>
-      </p>
     </aside>
   );
 });

@@ -25,7 +25,6 @@ const COPY = {
     play: 'Play',
     pause: 'Pause',
     language: 'Auf Deutsch',
-    credit: 'Inspired by the ASCII tree of',
   },
   de: {
     greeting: 'FROHE WEIHNACHTEN',
@@ -42,7 +41,6 @@ const COPY = {
     play: 'Abspielen',
     pause: 'Pause',
     language: 'In English',
-    credit: 'Inspiriert vom ASCII-Baum von',
   },
 };
 
@@ -249,7 +247,7 @@ export function Page() {
         />
       )}
 
-      {code && <CodePanel ref={panel} credit={copy.credit} />}
+      {code && <CodePanel ref={panel} />}
 
       <div className="absolute inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex justify-center">
         <div className="flex rounded-full border border-white/10 bg-[#04070f]/70 px-1 backdrop-blur-sm">
