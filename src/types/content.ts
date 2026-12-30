@@ -63,13 +63,13 @@ export type ProjectCategory =
 
 export interface Publication {
   title: string;
-  authors: string;
+  role: string;
+  label: string;
   venue: string;
-  year: number;
   summary: string;
   url: string;
-  doi: string;
-  scholarUrl: string;
+  authors?: string;
+  doi?: string;
 }
 
 export interface SkillCategory {
@@ -112,7 +112,8 @@ export interface SiteContent {
   academicEngagement: AcademicEngagement[];
   experiences: Experience[];
   projects: Project[];
-  publication: Publication;
+  publications: Publication[];
+  underReview: string[];
   skillCategories: SkillCategory[];
   contactEmail: string;
   contactMessage: string;

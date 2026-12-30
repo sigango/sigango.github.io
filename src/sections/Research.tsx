@@ -1,4 +1,4 @@
-import { FiExternalLink, FiBookOpen } from 'react-icons/fi';
+import { FiExternalLink, FiBookOpen, FiGithub } from 'react-icons/fi';
 import { SiGooglescholar } from 'react-icons/si';
 import { siteContent, researchThemes } from '../data/content';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -8,7 +8,7 @@ import { SpotlightCard } from '../components/animations/SpotlightCard';
 import { useLanguage } from '../hooks/useLanguage';
 
 export function Research({ isDark }: { isDark: boolean }) {
-  const pub = siteContent.publication;
+  const scholarUrl = siteContent.socialLinks.find((link) => link.icon === 'scholar')?.url;
   const { t } = useLanguage();
 
   return (
@@ -73,7 +73,8 @@ export function Research({ isDark }: { isDark: boolean }) {
             </div>
           </AnimateOnScroll>
 
-          <AnimateOnScroll delay={0.3}>
+          {siteContent.publications.map((pub, idx) => (
+          <AnimateOnScroll key={pub.title} delay={0.3 + idx * 0.1}>
             <SpotlightCard isDark={isDark} className="p-8 md:p-10">
               <div className="flex items-start gap-4 mb-5">
                 <div className={`p-3 rounded-xl ${isDark ? 'bg-primary-500/10' : 'bg-primary-50'}`}>
@@ -81,10 +82,10 @@ export function Research({ isDark }: { isDark: boolean }) {
                 </div>
                 <div>
                   <p className={`text-xs font-mono uppercase tracking-wider mb-1.5 ${isDark ? 'text-primary-400' : 'text-primary-600'}`}>
-                    {t.research.publishedPaper} · {pub.year}
+                    {pub.label}
                   </p>
                   <h3 className={`text-xl md:text-2xl font-semibold mb-2 leading-tight ${isDark ? 'text-surface-50' : 'text-surface-900'}`}>{pub.title}</h3>
-                  <p className={`text-sm ${isDark ? 'text-surface-200/60' : 'text-surface-700/60'}`}>{pub.authors}</p>
+                  <p className={`text-sm ${isDark ? 'text-surface-200/60' : 'text-surface-700/60'}`}>{pub.role}{pub.authors && ` · ${pub.authors}`}</p>
                 </div>
               </div>
               
@@ -96,18 +97,28 @@ export function Research({ isDark }: { isDark: boolean }) {
               
               <div className="flex flex-wrap gap-3">
                 <Button href={pub.url} variant="primary" size="sm" isDark={isDark} target="_blank">
-                  <FiExternalLink size={14} /> {t.research.readPaper}
-                </Button>
-                <Button href={pub.scholarUrl} variant="secondary" size="sm" isDark={isDark} target="_blank">
-                  <SiGooglescholar size={14} /> {t.research.googleScholar}
+                  {pub.doi
+                    ? <><FiExternalLink size={14} /> {t.research.readPaper}</>
+                    : <><FiGithub size={14} /> {t.research.viewCode}</>}
                 </Button>
               </div>
             </SpotlightCard>
           </AnimateOnScroll>
+          ))}
 
           <AnimateOnScroll delay={0.4}>
-            <div className={`mt-8 text-center p-6 rounded-xl border border-dashed ${isDark ? 'border-surface-700 text-surface-200/30' : 'border-surface-200 text-surface-700/30'}`}>
-              <p className="text-sm font-medium">{t.research.moreComingSoon}</p>
+            <div className={`mt-8 p-6 rounded-xl border border-dashed ${isDark ? 'border-surface-700 text-surface-200/70' : 'border-surface-200 text-surface-700/80'}`}>
+              <p className="text-sm font-semibold mb-3">{t.research.underReview}</p>
+              <ul className="space-y-2 text-sm leading-relaxed list-disc list-inside">
+                {siteContent.underReview.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-6 flex justify-center">
+              <Button href={scholarUrl} variant="secondary" size="sm" isDark={isDark} target="_blank">
+                <SiGooglescholar size={14} /> {t.research.googleScholar}
+              </Button>
             </div>
           </AnimateOnScroll>
         </div>

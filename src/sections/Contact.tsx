@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FiMail, FiGithub, FiLinkedin, FiSend, FiCopy, FiCheck } from 'react-icons/fi';
-import { SiGooglescholar } from 'react-icons/si';
+import { SiGooglescholar, SiOrcid } from 'react-icons/si';
 import { siteContent } from '../data/content';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
@@ -12,6 +12,7 @@ const contactLinks = [
   { label: 'GitHub', value: 'sigango', href: 'https://github.com/sigango', icon: FiGithub },
   { label: 'LinkedIn', value: 'linhngo1012', href: 'https://linkedin.com/in/linhngo1012/', icon: FiLinkedin },
   { label: 'Google Scholar', value: 'Linh Phuc Ngo', href: 'https://scholar.google.com/citations?user=oNDaKAQAAAAJ&hl=en', icon: SiGooglescholar },
+  { label: 'ORCID', value: '0009-0004-7433-0464', href: 'https://orcid.org/0009-0004-7433-0464', icon: SiOrcid },
 ];
 
 export function Contact({ isDark }: { isDark: boolean }) {

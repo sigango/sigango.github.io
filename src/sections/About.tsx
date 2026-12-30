@@ -23,8 +23,8 @@ export function About({ isDark }: { isDark: boolean }) {
     },
     {
       icon: FiBookOpen,
-      title: 'Springer Nature (2025)',
-      subtitle: 'First-Author Peer-Reviewed Publication (Discover AI)',
+      title: 'Publications',
+      subtitle: 'Discover AI 2025 (first author), Findings of AAMAS 2027 (second author)',
       color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25',
     },
     {
@@ -65,7 +65,7 @@ export function About({ isDark }: { isDark: boolean }) {
                 isDark ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
               }`}>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Active Researcher @ Fraunhofer SIT & TU Darmstadt
+                Research Assistant @ Fraunhofer SIT
               </span>
             </div>
           </AnimateOnScroll>

@@ -15,7 +15,7 @@ import {
   FiBox,
   FiAward,
 } from 'react-icons/fi';
-import { SiGooglescholar } from 'react-icons/si';
+import { SiGooglescholar, SiOrcid } from 'react-icons/si';
 
 interface HRViewProps {
   isDark: boolean;
@@ -156,6 +156,15 @@ export function HRView({ isDark, onSwitchToInteractive }: HRViewProps) {
               <span>Google Scholar</span>
             </a>
             <a
+              href="https://orcid.org/0009-0004-7433-0464"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors"
+            >
+              <SiOrcid size={13} />
+              <span>ORCID</span>
+            </a>
+            <a
               href="https://sigango.github.io"
               target="_blank"
               rel="noreferrer"
@@ -225,29 +234,39 @@ export function HRView({ isDark, onSwitchToInteractive }: HRViewProps) {
             </h2>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-xl border bg-surface-800/30 dark:bg-surface-800/20 border-surface-700/50 space-y-2">
+          {siteContent.publications.map((pub) => (
+          <div key={pub.title} className="p-4 sm:p-5 rounded-xl border bg-surface-800/30 dark:bg-surface-800/20 border-surface-700/50 space-y-2">
             <span className="inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              Springer Nature (2025) · Peer-Reviewed
+              {pub.label}
             </span>
             <h3 className="text-sm sm:text-base font-bold leading-snug">
-              {siteContent.publication.title}
+              {pub.title}
             </h3>
             <p className="text-xs opacity-75 font-mono">
-              {siteContent.publication.authors} ({siteContent.publication.year}). {siteContent.publication.venue}
+              {pub.role}. {pub.authors && `${pub.authors} `}{pub.venue}
             </p>
             <p className="text-xs leading-relaxed opacity-85 pt-1">
-              {siteContent.publication.summary}
+              {pub.summary}
             </p>
             <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono">
               <a
-                href={siteContent.publication.url}
+                href={pub.url}
                 target="_blank"
                 rel="noreferrer"
                 className="text-primary-400 hover:underline flex items-center gap-1"
               >
-                DOI: {siteContent.publication.doi} <FiExternalLink size={11} />
+                {pub.doi ? `DOI: ${pub.doi}` : t.research.viewCode} <FiExternalLink size={11} />
               </a>
             </div>
+          </div>
+          ))}
+          <div className="text-xs leading-relaxed opacity-85 pt-1">
+            <p className="font-bold mb-1">{t.research.underReview}</p>
+            <ul className="list-disc list-inside space-y-1">
+              {siteContent.underReview.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -263,7 +282,7 @@ export function HRView({ isDark, onSwitchToInteractive }: HRViewProps) {
           </div>
 
           <div className="space-y-6">
-            {siteContent.projects.slice(0, 3).map((proj) => (
+            {siteContent.projects.slice(0, 5).map((proj) => (
               <div key={proj.id} className="space-y-2 pb-5 border-b border-surface-800/30 last:border-b-0 last:pb-0">
                 <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                   <h3 className="text-base font-bold flex items-center gap-2">
@@ -294,7 +313,7 @@ export function HRView({ isDark, onSwitchToInteractive }: HRViewProps) {
                 <div className="text-xs space-y-1 pt-1 opacity-90">
                   <p><strong>Problem:</strong> {proj.problem}</p>
                   <p><strong>Method:</strong> {proj.approach}</p>
-                  <p><strong>Key Insight:</strong> {proj.learnings || proj.outcome}</p>
+                  <p><strong>{proj.learnings ? 'Key Insight:' : 'Status:'}</strong> {proj.learnings || proj.outcome}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 pt-2">

@@ -65,10 +65,10 @@ export interface Translations {
     themesTitle: string;
     themesSubtitle: string;
     publicationTitle: string;
-    publishedPaper: string;
     readPaper: string;
+    viewCode: string;
     googleScholar: string;
-    moreComingSoon: string;
+    underReview: string;
   };
   // Skills
   skills: {
@@ -182,7 +182,7 @@ const en: Translations = {
   hero: {
     greeting: "Hello, I'm",
     summary:
-      'MSc AI/ML student at TU Darmstadt and Computer Vision Researcher at Fraunhofer SIT. Pioneering explainable artificial intelligence, robust visual perception, and dense prediction models for safety-critical systems.',
+      'I work on trustworthy computer vision and ask when the evidence a model shows is the evidence it used. I test explanation methods on object detectors and chest X-rays, and study how label noise shapes predicted uncertainty.',
     viewProjects: 'View Research & Projects',
     viewResearch: 'Research Focus',
     contactMe: 'Contact Me',
@@ -190,30 +190,30 @@ const en: Translations = {
   },
   about: {
     title: 'Research Profile',
-    subtitle: 'Advancing trustworthy visual intelligence through rigorous theory and scalable engineering',
+    subtitle: 'Trustworthy computer vision: explanations, evidence, and uncertainty',
     focusLabel: 'Core Research Areas',
-    missionLabel: 'Research Philosophy',
+    missionLabel: 'Guiding Idea',
   },
   education: {
     title: 'Education',
-    subtitle: 'Academic foundation across leading European & international institutions',
+    subtitle: 'Studies in Germany and Vietnam',
   },
   academicEngagement: {
-    title: 'Academic Engagement & Honors',
-    subtitle: 'Selective researcher networks, international representation, and research bootcamps',
+    title: 'Academic Engagement & Selected Programs',
+    subtitle: 'Research networks, university representation, and research schools',
   },
   experience: {
-    title: 'Work Experience',
-    subtitle: 'Applied AI research, security engineering, and production systems',
+    title: 'Experience',
+    subtitle: 'Research positions and professional experience',
   },
   projects: {
-    title: 'Research Projects & Case Studies',
-    subtitle: 'Novel architectures, benchmark investigations, and safety-critical vision systems',
+    title: 'Research Projects',
+    subtitle: 'Ongoing research and earlier projects',
     all: 'All',
     details: 'Details',
     problem: 'Problem Statement',
     approach: 'Methodology & Architecture',
-    outcome: 'Key Results & Evaluation',
+    outcome: 'Results & Status',
     techStack: 'Tech Stack',
     categories: 'Categories',
     github: 'GitHub',
@@ -221,18 +221,18 @@ const en: Translations = {
   },
   research: {
     title: 'Research Themes & Publications',
-    subtitle: 'Explainable AI, metric faithfulness, demographic fairness, and physics-informed models',
-    themesTitle: 'Core Research Pillars',
-    themesSubtitle: 'Active theoretical and empirical directions',
-    publicationTitle: 'Peer-Reviewed Publication',
-    publishedPaper: 'Springer Nature Article',
+    subtitle: 'Explainability, uncertainty, and physics-informed models',
+    themesTitle: 'Research Themes',
+    themesSubtitle: 'Current directions',
+    publicationTitle: 'Peer-Reviewed Publications',
     readPaper: 'Read on Springer',
+    viewCode: 'Code on GitHub',
     googleScholar: 'Google Scholar Profile',
-    moreComingSoon: 'Additional manuscripts currently in preparation',
+    underReview: 'Manuscripts under Review',
   },
   skills: {
     title: 'Technical Skills & Toolkit',
-    subtitle: 'Comprehensive toolkit spanning deep learning research and scalable software engineering',
+    subtitle: 'Research areas, frameworks, and tools',
   },
   process: {
     title: 'Research & Engineering Pipeline',
@@ -295,11 +295,11 @@ const en: Translations = {
     copyEmail: 'Copy Email',
     copied: 'Email Copied!',
     print: 'Print / Save PDF',
-    executiveSummary: 'Executive Profile & Research Statement',
+    executiveSummary: 'Research Profile',
     educationTitle: 'Education',
-    academicEngagementTitle: 'Academic Engagement & Honors',
+    academicEngagementTitle: 'Academic Engagement & Selected Programs',
     experienceTitle: 'Professional & Research Experience',
-    researchProjectsTitle: 'Featured Research Projects & Preprints',
+    researchProjectsTitle: 'Ongoing Research Projects',
     publicationsTitle: 'Peer-Reviewed Publications',
     skillsTitle: 'Technical Toolkit & Competencies',
     contactTitle: 'Direct Contact Information',
@@ -307,7 +307,7 @@ const en: Translations = {
     quickStats: {
       currentRole: 'M.Sc. AI/ML @ TU Darmstadt & RA @ Fraunhofer SIT',
       degree: 'M.Sc. Artificial Intelligence & Machine Learning',
-      publications: 'Discover AI (Springer Nature, 2025)',
+      publications: 'Discover AI (2025), Findings of AAMAS 2027',
       focus: 'Explainable AI, Computer Vision, Object Detection',
     },
   },
@@ -331,7 +331,7 @@ const de: Translations = {
   hero: {
     greeting: 'Hallo, ich bin',
     summary:
-      'MSc-Student in AI/ML an der TU Darmstadt und Computer Vision Researcher am Fraunhofer SIT. Forschung an erklärbarer KI, robuster visueller Wahrnehmung und dichten Vorhersagemodellen für sicherheitskritische Systeme.',
+      'Ich arbeite an vertrauenswürdiger Computer Vision und frage, wann die Evidenz, die ein Modell zeigt, auch die ist, die es genutzt hat. Ich prüfe Erklärungsmethoden an Objektdetektoren und Röntgenaufnahmen des Thorax und untersuche, wie Label-Rauschen die vorhergesagte Unsicherheit beeinflusst.',
     viewProjects: 'Forschung & Projekte ansehen',
     viewResearch: 'Forschungsschwerpunkte',
     contactMe: 'Kontakt',
@@ -339,30 +339,30 @@ const de: Translations = {
   },
   about: {
     title: 'Forschungsprofil',
-    subtitle: 'Entwicklung vertrauenswürdiger visueller Intelligenz durch Theorie und skalierbare Systeme',
+    subtitle: 'Vertrauenswürdige Computer Vision: Erklärungen, Evidenz und Unsicherheit',
     focusLabel: 'Zentrale Forschungsgebiete',
-    missionLabel: 'Forschungsphilosophie',
+    missionLabel: 'Leitgedanke',
   },
   education: {
     title: 'Akademische Ausbildung',
-    subtitle: 'Wissenschaftliche Grundlage an führenden europäischen und internationalen Institutionen',
+    subtitle: 'Studium in Deutschland und Vietnam',
   },
   academicEngagement: {
-    title: 'Akademisches Engagement & Auszeichnungen',
-    subtitle: 'Forschungsnetzwerke, internationale Repräsentanz und Research Bootcamps',
+    title: 'Akademisches Engagement & ausgewählte Programme',
+    subtitle: 'Forschungsnetzwerke, Hochschulvertretung und Research Schools',
   },
   experience: {
-    title: 'Berufserfahrung',
-    subtitle: 'Angewandte KI-Forschung, Sicherheitstechnik und produktive Systeme',
+    title: 'Erfahrung',
+    subtitle: 'Forschungstätigkeiten und Berufserfahrung',
   },
   projects: {
-    title: 'Forschungsprojekte & Fallstudien',
-    subtitle: 'Neuartige Architekturen, Benchmark-Analysen und sicherheitskritische Bildverarbeitung',
+    title: 'Forschungsprojekte',
+    subtitle: 'Laufende Forschung und frühere Projekte',
     all: 'Alle',
     details: 'Details',
     problem: 'Problemstellung',
     approach: 'Methodik & Architektur',
-    outcome: 'Wichtigste Ergebnisse & Evaluation',
+    outcome: 'Ergebnisse & Stand',
     techStack: 'Technologien',
     categories: 'Kategorien',
     github: 'GitHub',
@@ -370,18 +370,18 @@ const de: Translations = {
   },
   research: {
     title: 'Forschungsschwerpunkte & Publikationen',
-    subtitle: 'Erklärbare KI, Metrik-Zuverlässigkeit, demografische Fairness und physik-informierte Modelle',
-    themesTitle: 'Zentrale Forschungssäulen',
-    themesSubtitle: 'Aktive theoretische und empirische Richtungen',
-    publicationTitle: 'Peer-Reviewed Publikation',
-    publishedPaper: 'Springer Nature Artikel',
+    subtitle: 'Erklärbarkeit, Unsicherheit und physik-informierte Modelle',
+    themesTitle: 'Forschungsthemen',
+    themesSubtitle: 'Aktuelle Richtungen',
+    publicationTitle: 'Peer-Reviewed Publikationen',
     readPaper: 'Bei Springer lesen',
+    viewCode: 'Code auf GitHub',
     googleScholar: 'Google Scholar Profil',
-    moreComingSoon: 'Weitere Manuskripte in Vorbereitung',
+    underReview: 'Manuskripte im Begutachtungsverfahren',
   },
   skills: {
     title: 'Kompetenzen & Technologien',
-    subtitle: 'Umfassendes Repertoire über Deep-Learning-Forschung und skalierbare Softwareentwicklung hinweg',
+    subtitle: 'Forschungsgebiete, Frameworks und Werkzeuge',
   },
   process: {
     title: 'Forschungs- & Entwicklungsprozess',
@@ -444,19 +444,19 @@ const de: Translations = {
     copyEmail: 'E-Mail kopieren',
     copied: 'E-Mail kopiert!',
     print: 'Drucken / PDF speichern',
-    executiveSummary: 'Wissenschaftliches Profil & Zusammenfassung',
+    executiveSummary: 'Forschungsprofil',
     educationTitle: 'Akademische Ausbildung',
-    academicEngagementTitle: 'Akademisches Engagement & Auszeichnungen',
+    academicEngagementTitle: 'Akademisches Engagement & ausgewählte Programme',
     experienceTitle: 'Berufs- & Forschungserfahrung',
-    researchProjectsTitle: 'Ausgewählte Forschungsprojekte & Preprints',
+    researchProjectsTitle: 'Laufende Forschungsprojekte',
     publicationsTitle: 'Peer-Reviewed Publikationen',
     skillsTitle: 'Technisches Profil & Kernkompetenzen',
     contactTitle: 'Direkter Kontakt',
     statusBadge: 'Offen für Forschungs- und Industrie-Kollaborationen',
     quickStats: {
-      currentRole: 'M.Sc. AI/ML @ TU Darmstadt & WiMi @ Fraunhofer SIT',
+      currentRole: 'M.Sc. AI/ML @ TU Darmstadt & HiWi @ Fraunhofer SIT',
       degree: 'M.Sc. Artificial Intelligence & Machine Learning',
-      publications: 'Discover AI (Springer Nature, 2025)',
+      publications: 'Discover AI (2025), Findings of AAMAS 2027',
       focus: 'Erklärbare KI, Computer Vision, Objekterkennung',
     },
   },

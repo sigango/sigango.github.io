@@ -2,7 +2,7 @@ import { Suspense, lazy, useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { motion } from 'motion/react';
 import { FiArrowDown, FiGithub, FiLinkedin, FiMail, FiFileText, FiGlobe, FiExternalLink } from 'react-icons/fi';
-import { SiGooglescholar } from 'react-icons/si';
+import { SiGooglescholar, SiOrcid } from 'react-icons/si';
 import { siteContent } from '../data/content';
 import { Button } from '../components/ui/Button';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -20,7 +20,7 @@ const socialIcons = {
   scholar: SiGooglescholar,
   email: FiMail,
   website: FiGlobe,
-  orcid: SiGooglescholar,
+  orcid: SiOrcid,
 };
 
 function useWebGLSupport() {

@@ -8,13 +8,13 @@ import type {
 
 export const siteContent: SiteContent = {
   name: 'Linh Phuc Ngo',
-  title: 'AI Engineer & Computer Vision Researcher',
+  title: 'M.Sc. Student in AI & Machine Learning, TU Darmstadt · Research Assistant, Fraunhofer SIT',
   shortSummary:
-    'MSc student in Artificial Intelligence and Machine Learning at TU Darmstadt & Research Assistant at Fraunhofer SIT. Researching Explainable AI, robust computer vision, and dense visual prediction for safety-critical applications.',
+    'M.Sc. student in Artificial Intelligence and Machine Learning at TU Darmstadt and Research Assistant at Fraunhofer SIT, working on trustworthy computer vision.',
   longAbout:
-    'I am an MSc student in Artificial Intelligence and Machine Learning at TU Darmstadt and Research Assistant at Fraunhofer SIT. My research focuses on Explainable Artificial Intelligence for computer vision, with particular interests in evaluating explanation faithfulness, robustness under domain shift, and interpretable methods for object detection and dense visual prediction. I have first-author peer-reviewed publication experience and develop trustworthy AI systems for safety-critical applications in security, public health, and medical imaging.',
+    'I work on trustworthy computer vision and ask when the evidence a model shows is the evidence it used. I test explanation methods and their metrics against model-free controls and planted evidence on object detectors and chest X-rays, build models whose evidence can be certified, and study how label noise shapes predicted uncertainty.',
   missionStatement:
-    'To advance visual perception and explainability algorithms by combining rigorous academic research with trustworthy, production-grade system engineering.',
+    'An explanation should be tested on cases where the evidence is known before it is trusted on cases where it is not.',
   profileImage: '/profile.png',
   cvUrl: '/cv.pdf',
   location: 'Darmstadt, Germany',
@@ -31,6 +31,11 @@ export const siteContent: SiteContent = {
       icon: 'scholar',
     },
     {
+      label: 'ORCID',
+      url: 'https://orcid.org/0009-0004-7433-0464',
+      icon: 'orcid',
+    },
+    {
       label: 'Website',
       url: 'https://sigango.github.io',
       icon: 'website',
@@ -42,12 +47,13 @@ export const siteContent: SiteContent = {
     },
   ],
   interests: [
+    { label: 'Trustworthy Computer Vision' },
     { label: 'Explainable AI (XAI)' },
-    { label: 'Computer Vision' },
     { label: 'Object Detection' },
-    { label: 'Robustness & Domain Shift' },
+    { label: 'Medical Image Analysis' },
+    { label: 'Uncertainty & Calibration' },
+    { label: 'Robustness under Domain Shift' },
     { label: 'Physics-Informed ML' },
-    { label: 'Trustworthy AI' },
   ],
   education: [
     {
@@ -57,51 +63,36 @@ export const siteContent: SiteContent = {
       period: '04.2024 – 10.2027 (expected)',
       location: 'Darmstadt, Germany',
       details: [
-        'Specialization in Computer Vision, Deep Learning, and Trustworthy AI Systems.',
-        'Academic grounding in advanced machine learning, neural architectures, and statistical foundations.',
+        'Focus: computer vision.',
+        'Selected courses: Explainable AI for Computer Vision (1.0), Deep Learning for Medical Imaging (1.0), Computer Vision II (1.3), Continual Machine Learning (1.0).',
       ],
     },
     {
       id: 'edu-2',
-      institution: 'Unite! Research School 2025',
-      degree: 'Selected Participant — AI and Cybersecurity Research Bootcamp',
-      period: '11.2025',
-      location: 'Grenoble, France',
-      details: [
-        'Developed a unified AI-based framework for ransomware detection as part of the Ransomware use-case.',
-      ],
+      institution: 'Frankfurt University of Applied Sciences',
+      degree: 'B.Sc. Informatik (Computer Science)',
+      period: '10.2020 – 03.2024',
+      location: 'Frankfurt am Main, Germany',
+      details: ['Grade: 1.7'],
     },
     {
       id: 'edu-3',
-      institution: 'Frankfurt University of Applied Sciences',
-      degree: 'B.Sc. Informatik',
-      period: '10.2020 – 03.2024',
-      location: 'Frankfurt am Main, Germany',
-      details: [
-        'Focused on core computer science foundations, algorithms, systems programming, and software engineering.',
-      ],
-    },
-    {
-      id: 'edu-4',
       institution: 'Vietnamese-German University',
       degree: 'B.Sc. Computer Science',
       period: '10.2019 – 12.2023',
       location: 'Binh Duong, Vietnam',
-      details: [
-        'Graduated with honors; conducted first-author applied computer vision research on remote sensing and aerial surveillance.',
-      ],
+      details: ['Grade: 9.0 / 10.0'],
     },
   ],
   academicEngagement: [
     {
       id: 'acad-1',
       program: 'AI Grid',
-      role: 'Selected Member — Micro Focus Group: CV, Medical and Biological Imaging',
+      role: 'Selected Member, Micro Focus Group: Computer Vision, Medical and Biological Imaging',
       period: '07.2026 – Present',
       location: 'Germany / Europe',
       details: [
-        'Selected through a competitive application process for AI Grid, a prestigious network connecting emerging AI researchers with expert communities, mentoring, and interdisciplinary collaboration.',
-        'Actively participating in the Micro Focus Group on Computer Vision, Medical and Biological Imaging.',
+        'Selected through a competitive process for AI Grid, a network linking emerging AI researchers with mentors and experts.',
       ],
     },
     {
@@ -111,17 +102,17 @@ export const siteContent: SiteContent = {
       period: '04.2026',
       location: 'Berlin, Germany',
       details: [
-        'Represented Vietnamese-German University at the programme "Transnationale Bildungsangebote im internationalen Vergleich" at the Berlin-Brandenburg Academy of Sciences and Humanities (BBAW), 13–15 April 2026.',
+        'Represented VGU at “Transnationale Bildungsangebote im internationalen Vergleich”, Berlin-Brandenburg Academy of Sciences and Humanities.',
       ],
     },
     {
       id: 'acad-3',
       program: 'Unite! Research School 2025',
-      role: 'Selected Participant — AI and Cybersecurity',
+      role: 'Selected Participant, AI and Cybersecurity Research Bootcamp (Grade: 1.0)',
       period: '11.2025',
-      location: 'Grenoble and Autrans, France',
+      location: 'Grenoble & Autrans, France',
       details: [
-        'Collaborated on a ransomware-detection use case and developed a unified AI-based framework for ransomware detection.',
+        'Developed a unified AI-based ransomware-detection framework in an interdisciplinary use-case team.',
       ],
     },
   ],
@@ -133,8 +124,8 @@ export const siteContent: SiteContent = {
       location: 'Darmstadt, Germany',
       dateRange: '04.2026 – Present',
       achievements: [
-        'Conduct computer-vision research for security applications within the AI and Security team, contributing to the DeCNeC project.',
-        'Implement and evaluate object-detection models, including YOLO and RF-DETR, through systematic experiments covering dataset construction, preprocessing, training, and benchmarking.',
+        'Conduct reproducible computer-vision research for security (DeCNeC project), benchmarking YOLO and RF-DETR pipelines.',
+        'Study age-aware visual recognition, focusing on dataset representation and performance gaps across age groups.',
       ],
       technologies: ['PyTorch', 'YOLO', 'RF-DETR', 'OpenCV', 'DeCNeC', 'Evaluation Benchmarks'],
     },
@@ -145,8 +136,9 @@ export const siteContent: SiteContent = {
       location: 'Binh Duong, Vietnam',
       dateRange: '01.2024 – Present',
       achievements: [
-        'Conduct applied AI research at the intersection of computer vision, remote sensing, public health, and physics-informed neural networks.',
+        'Conduct applied AI research across computer vision, remote sensing, public health, and physics-informed machine learning.',
         'Led first-author research on deep-learning-based vector-control surveillance using multispectral UAV imagery.',
+        'Contribute to benchmarking physics-informed calibration of dengue transmission models across outbreaks.',
       ],
       technologies: ['Remote Sensing', 'PINNs', 'U-Net', 'Multispectral UAV', 'PyTorch'],
     },
@@ -157,10 +149,10 @@ export const siteContent: SiteContent = {
       location: 'Dreieich, Germany',
       dateRange: '10.2024 – 04.2026',
       achievements: [
-        'Developed and deployed a production customer-service chatbot using retrieval-augmented generation (RAG) and the ChatGPT API.',
+        'Developed and deployed a production customer-service chatbot using retrieval-augmented generation and the ChatGPT API.',
         'Configured and maintained cloud and on-premise infrastructure supporting production services.',
       ],
-      technologies: ['RAG', 'ChatGPT API', 'Cloud Infrastructure', 'Docker', 'Python'],
+      technologies: ['RAG', 'ChatGPT API', 'Cloud Infrastructure'],
     },
     {
       id: 'exp-4',
@@ -169,88 +161,154 @@ export const siteContent: SiteContent = {
       location: 'Binh Duong, Vietnam',
       dateRange: '01.2023 – 05.2023',
       achievements: [
-        'Reviewed, redesigned, and implemented a new university website using PHP and WordPress.',
+        'Reviewed, redesigned, and implemented a university website using PHP and WordPress.',
       ],
-      technologies: ['PHP', 'WordPress', 'Web Architecture', 'UI/UX System Design'],
+      technologies: ['PHP', 'WordPress'],
     },
   ],
   projects: [
     {
       id: 'proj-1',
-      title: 'Verified Adaptive Explanations for Object Detection',
-      role: 'Independent Research — First Author',
+      title: 'Evaluating Explanations for Object Detectors',
+      role: 'First Author, with University of New Brunswick',
       dateRange: '03.2026 – Present',
       status: 'Manuscript in Preparation',
       summary:
-        'A comprehensive evaluation and adaptive escalation framework benchmarking post-hoc explanation methods for object detection across architectures and domain shifts.',
+        'Tests explanation methods for object detectors, and the metrics that rank them, against model-free controls and planted evidence.',
       problem:
-        'Post-hoc explanation methods for object detection (Grad-CAM, G-CAME, D-CLOSE, LIME) suffer from unfaithfulness, high computational costs, and systematic evaluation metric bias toward compact Gaussian-shaped saliency maps.',
+        'Saliency maps for object detectors are usually ranked by automatic metrics, and it is often unclear whether a high score reflects the evidence the detector used.',
       approach:
-        'Benchmark explanation methods across two detector architectures and six visual domains using localization, perturbation-based faithfulness, saliency-map structure, and computational cost metrics. Designed a quality-verified evaluate-then-escalate pipeline.',
-      techStack: ['PyTorch', 'Grad-CAM', 'G-CAME', 'D-CLOSE', 'LIME', 'Object Detection', 'OpenCV'],
+        'Explanation methods are compared with controls that never query the detector, and tested on detectors trained with planted cues, where the evidence is known.',
+      techStack: ['PyTorch', 'Object Detection', 'Explainable AI', 'Faithfulness Metrics'],
       outcome:
-        'Discovered critical evaluation metric biases and developed an adaptive explanation pipeline that escalates computationally heavy methods only when cheap initial approximations fail quality verification.',
+        'A manuscript is in preparation. The benchmark and evaluator will be released with the paper.',
       categories: ['Computer Vision', 'Research'],
-      githubUrl: 'https://github.com/sigango',
+      githubUrl: '#',
       demoUrl: '#',
       caseStudy: true,
       learnings:
-        'Discovered that standard faithfulness metrics favor smooth artificial Gaussian priors over true irregular detector reasoning, demonstrating why explanation methods must be verified adaptively before deployment.',
-      future:
-        'Expanding benchmark to transformer-based vision detectors (RF-DETR, Deformable-DETR) and multimodal vision-language explanation targets.',
+        'A faithfulness score needs a reference point: without a control, it is unclear how much of the score comes from the explanation.',
     },
     {
       id: 'proj-2',
-      title: 'NEC–DINNs: Physics-Informed Forecasting of Dengue Outbreaks',
-      role: 'Research Project',
-      dateRange: '09.2025 – Present',
-      status: 'Ongoing Research',
+      title: 'Saliency Checks and Shortcut Learning in Chest X-Rays',
+      role: 'Team Research Project, TU Darmstadt',
+      dateRange: '10.2026 – Present',
+      status: 'Manuscript in Preparation',
       summary:
-        'Physics-informed deep learning combining epidemiological compartmental dynamics with neural networks for robust, long-term dengue transmission forecasting.',
+        'Studies how reliably checks on saliency maps reveal that a chest X-ray classifier relies on a shortcut instead of the pathology.',
       problem:
-        'Standard data-driven time-series forecasting fails during sudden climate shifts and vector population spikes due to lack of mechanistic physical and biological constraints.',
+        'A classifier can reach high accuracy by using cues that merely accompany a disease, and a plausible saliency map does not rule this out.',
       approach:
-        'Developed and benchmarked Neural Parameter Calibration (NPC), Disease-Informed Neural Networks (DINNs), and Neural Network Calibration–Emulation (NEC) for human–mosquito compartmental models.',
-      techStack: ['Python', 'PyTorch', 'DINNs / PINNs', 'Differential Equations', 'NumPy', 'Matplotlib'],
-      outcome:
-        'Achieved superior forecasting accuracy, robustness, and computational efficiency using real-world dengue surveillance datasets across variable transmission regimes.',
-      categories: ['Forecasting', 'Research'],
-      githubUrl: 'https://github.com/sigango',
+        'Checks on saliency maps are evaluated on classifiers whose use of the pathology or of a shortcut has been verified.',
+      techStack: ['PyTorch', 'Medical Imaging', 'Explainable AI', 'Shortcut Learning'],
+      outcome: 'A manuscript is in preparation.',
+      categories: ['Computer Vision', 'Research'],
+      githubUrl: '#',
       demoUrl: '#',
       caseStudy: true,
       learnings:
-        'Mathematically embedding SIR/SEIR differential equations into the loss landscape regularizes neural network optimization, preventing unrealistic physical forecasting artifacts.',
-      future:
-        'Fusing multi-spectral satellite imagery to dynamically model vector breeding surface water in real time with the compartmental emulator.',
+        'Whether a check on saliency maps works can only be judged on models whose evidence is known.',
     },
     {
       id: 'proj-3',
-      title: 'Age-Aware Face and Person Detection for Minor-Inclusive Recognition',
-      role: 'Fraunhofer SIT Research Project (DeCNeC)',
-      dateRange: '04.2026 – Present',
-      status: 'Active Security Project',
+      title: 'Faithfulness Metrics for Object Detectors',
+      role: "Master's Thesis (planned from 04.2027), TU Darmstadt",
+      dateRange: '2026 – Present',
+      status: 'Ongoing',
       summary:
-        'Ethically grounded age-aware computer vision components for detecting unknown harmful content involving minors with high precision and demographic fairness.',
+        'Studies which perturbation metric measures faithfulness for each output of a detection: the class and the box.',
       problem:
-        'Modern object detectors degrade severely on minor age groups due to acute dataset imbalance, subtle morphological shifts, and lack of fine-grained paired annotations.',
+        'A detector predicts a class and a box, while most faithfulness metrics were designed for classification.',
       approach:
-        'Constructed a detection-ready dataset with paired face and body bounding boxes and fine-grained age annotations. Trained and benchmarked state-of-the-art YOLO and RF-DETR architectures.',
-      techStack: ['PyTorch', 'YOLO', 'RF-DETR', 'OpenCV', 'DeCNeC', 'Benchmarking'],
-      outcome:
-        'Quantified the exact effects of dataset imbalance on age-aware visual recognition and established reproducible detection benchmarks for safety-critical applications.',
+        'Perturbation metrics are compared against planted cues with a known role, first on convolutional detectors and then on DETR-family detectors.',
+      techStack: ['PyTorch', 'Object Detection', 'DETR', 'Faithfulness Metrics'],
+      outcome: 'The project is ongoing.',
       categories: ['Computer Vision', 'Research'],
-      githubUrl: 'https://github.com/sigango',
+      githubUrl: '#',
       demoUrl: '#',
       caseStudy: true,
       learnings:
-        'Paired face-body topological constraints significantly stabilize age prediction under partial occlusions and severe perspective distortion.',
-      future:
-        'Investigating privacy-preserving federated detection pipelines for continuous on-device verification.',
+        'The class and the box of one detection can depend on different evidence, so each output needs its own test.',
     },
     {
       id: 'proj-4',
+      title: 'Label Noise and Uncertainty in Deep Regression',
+      role: 'Research Project',
+      dateRange: '2026 – Present',
+      status: 'Ongoing',
+      summary:
+        'Models how localized label noise shapes predicted uncertainty and error spread in heteroscedastic regression.',
+      problem:
+        'Labels in regression tasks such as age estimation are noisier for some inputs than for others, and this affects the uncertainty a network predicts.',
+      approach:
+        'The effect is studied with theory and a synthetic benchmark with ground-truth uncertainty, and tested on facial age estimation with CNN and ViT backbones.',
+      techStack: ['PyTorch', 'Uncertainty Estimation', 'Calibration', 'ViT'],
+      outcome:
+        'The project is ongoing. The resulting predictions are used to select labels for relabeling.',
+      categories: ['Computer Vision', 'Research'],
+      githubUrl: '#',
+      demoUrl: '#',
+    },
+    {
+      id: 'proj-5',
+      title: 'Probabilistic Age Regression and Gender Estimation',
+      role: 'Research Project, Second Author',
+      dateRange: '2026 – Present',
+      status: 'Ongoing',
+      summary:
+        'A single-stage model that detects faces and bodies jointly, predicts age as a distribution, and estimates gender.',
+      problem:
+        'Age estimation usually runs as a separate step after detection and returns a single number without its uncertainty.',
+      approach:
+        'Detection, age regression, and gender estimation are trained in one model, with age predicted as a distribution.',
+      techStack: ['PyTorch', 'Object Detection', 'Probabilistic Regression'],
+      outcome: 'The project is ongoing.',
+      categories: ['Computer Vision', 'Research'],
+      githubUrl: '#',
+      demoUrl: '#',
+    },
+    {
+      id: 'proj-6',
+      title: 'Age-Aware Visual Recognition (DeCNeC)',
+      role: 'Research Assistant, Fraunhofer SIT',
+      dateRange: '04.2026 – Present',
+      status: 'Ongoing',
+      summary:
+        'Reproducible computer-vision research for security within the DeCNeC project, with a focus on age groups that are underrepresented in training data.',
+      problem:
+        'Detectors perform unevenly across age groups when some of them are rare in the training data.',
+      approach:
+        'YOLO and RF-DETR pipelines are benchmarked, and performance gaps across age groups are related to dataset representation.',
+      techStack: ['PyTorch', 'YOLO', 'RF-DETR', 'Benchmarking'],
+      outcome: 'The project is ongoing.',
+      categories: ['Computer Vision', 'Research'],
+      githubUrl: '#',
+      demoUrl: '#',
+    },
+    {
+      id: 'proj-7',
+      title: 'Physics-Informed Calibration of Dengue Transmission Models',
+      role: 'Second Author, Vietnamese-German University',
+      dateRange: '09.2025 – Present',
+      status: 'Manuscript under Review',
+      summary:
+        'Benchmarks physics-informed calibration of a dengue transmission model across outbreaks.',
+      problem:
+        'Transmission models are useful for planning only when their parameters can be calibrated reliably from surveillance data.',
+      approach:
+        'Neural and physics-informed calibration methods are compared on a human–mosquito compartmental model across outbreaks.',
+      techStack: ['Python', 'PyTorch', 'PINNs', 'Differential Equations'],
+      outcome:
+        'The manuscript was submitted to PLOS Computational Biology in November 2026.',
+      categories: ['Forecasting', 'Research'],
+      githubUrl: '#',
+      demoUrl: '#',
+    },
+    {
+      id: 'proj-8',
       title: 'Detection of Small Water Bodies for Vector Control (Springer 2025)',
-      role: 'First Author — Published Research',
+      role: 'First Author',
       dateRange: 'Published 2025',
       status: 'Peer-Reviewed Paper',
       summary:
@@ -267,7 +325,7 @@ export const siteContent: SiteContent = {
       demoUrl: 'https://doi.org/10.1007/s44163-025-00422-6',
     },
     {
-      id: 'proj-5',
+      id: 'proj-9',
       title: 'Cross-Modal Adversarial Robustness in Vision-Language Models (CLIPCap)',
       role: 'Research Exploration',
       dateRange: '2024',
@@ -286,7 +344,7 @@ export const siteContent: SiteContent = {
       demoUrl: '#',
     },
     {
-      id: 'proj-6',
+      id: 'proj-10',
       title: 'Generative VAE Latent Modeling on MedMNIST',
       role: 'Deep Learning Project',
       dateRange: '2024',
@@ -305,81 +363,84 @@ export const siteContent: SiteContent = {
       demoUrl: '#',
     },
   ],
-  publication: {
-    title:
-      'Detection of Small Water Bodies for Vector Control Using Deep Learning on Multispectral Imagery from Unmanned Aerial Vehicles',
-    authors:
-      'Ngo, P. L., Pham, V. H., Bui, N. L., Phan, H. A. T., Vo, H. B., Velavan, T. P., & Tran, D. K.',
-    venue: 'Discover Artificial Intelligence, 5. Springer Nature',
-    year: 2025,
-    doi: '10.1007/s44163-025-00422-6',
-    summary:
-      'A deep learning framework integrating UAV multispectral remote sensing with modified U-Net and MSNet architectures to accurately detect small-to-medium-sized water bodies for targeted arbovirus vector control in tropical environments.',
-    url: 'https://doi.org/10.1007/s44163-025-00422-6',
-    scholarUrl:
-      'https://scholar.google.com/citations?user=oNDaKAQAAAAJ&hl=en',
-  },
+  publications: [
+    {
+      title:
+        'Detection of Small Water Bodies for Vector Control Using Deep Learning on Multispectral Imagery from Unmanned Aerial Vehicles',
+      role: 'First author',
+      authors:
+        'Ngo, P. L., Pham, V. H., Bui, N. L., Phan, H. A. T., Vo, H. B., Velavan, T. P., & Tran, D. K.',
+      label: 'Springer Nature · 2025',
+      venue: 'Discover Artificial Intelligence, 5, Springer Nature, 2025',
+      doi: '10.1007/s44163-025-00422-6',
+      summary:
+        'A deep learning framework integrating UAV multispectral remote sensing with modified U-Net and MSNet architectures to detect small-to-medium-sized water bodies for targeted arbovirus vector control in tropical environments.',
+      url: 'https://doi.org/10.1007/s44163-025-00422-6',
+    },
+    {
+      title: 'AMBER: A Columnar Framework for Agent-Based Modelling at Scale',
+      role: 'Second author',
+      label: 'Findings of AAMAS 2027 · Accepted',
+      venue: 'Accepted to Findings of AAMAS 2027, December 2026',
+      summary:
+        'A Python framework for agent-based modeling that stores the whole population as a columnar table, so that agents are updated with vectorized operations.',
+      url: 'https://github.com/a11to1n3/AMBER',
+    },
+  ],
+  underReview: [
+    'First-author manuscript on trustworthy visual recognition, under double-blind review. The title is withheld until the decision.',
+    'Second-author manuscript “Benchmarking Physics-Informed Calibration of a Dengue Transmission Model Across Outbreaks”, submitted to PLOS Computational Biology, November 2026.',
+  ],
   skillCategories: [
     {
-      name: 'Research & Core Specialization',
+      name: 'Research',
       skills: [
-        'Explainable AI (XAI)',
-        'Computer Vision',
+        'Trustworthy Computer Vision',
+        'Explainable AI',
         'Object Detection',
-        'Robustness Evaluation',
-        'Physics-Informed Neural Networks (PINNs)',
-        'Remote Sensing',
-        'Faithfulness Benchmarking',
+        'Medical Image Analysis',
+        'Uncertainty Estimation and Calibration',
+        'Robustness under Domain Shift',
+        'Physics-Informed ML',
       ],
     },
     {
-      name: 'Machine Learning & Deep Learning',
+      name: 'Machine Learning',
       skills: [
         'PyTorch',
         'TensorFlow',
         'OpenCV',
         'Pandas',
+        'NumPy',
+        'scikit-learn',
         'Matplotlib',
-        'LangChain',
-        'Scikit-learn',
-        'YOLO',
-        'RF-DETR',
       ],
     },
     {
-      name: 'Programming Languages',
-      skills: ['Python', 'C/C++', 'R', 'Bash', 'TypeScript', 'PHP'],
+      name: 'Programming',
+      skills: ['Python', 'C/C++', 'R', 'SQL', 'Bash'],
     },
     {
-      name: 'Tools, DevOps & Platforms',
-      skills: [
-        'Git',
-        'Docker',
-        'Jupyter',
-        'Linux',
-        'ReactJS',
-        'GitHub Actions',
-        'AWS',
-        'LaTeX',
-      ],
+      name: 'Tools & Platforms',
+      skills: ['Git', 'Docker', 'Linux', 'Jupyter', 'GPU-cluster workflows', 'ReactJS'],
     },
     {
-      name: 'Spoken Languages',
-      skills: ['Vietnamese (Native)', 'English (C1)', 'German (B1)'],
+      name: 'Languages',
+      skills: ['Vietnamese (native)', 'English (C1)', 'German (B1)'],
     },
   ],
   contactEmail: 'linhph.ngo@gmail.com',
   contactMessage:
-    'I am always open to discussing AI research, computer vision projects, software engineering collaborations, or graduate and industrial research opportunities. Feel free to reach out.',
+    'I am happy to discuss research in trustworthy computer vision, possible collaborations, and PhD positions. Feel free to reach out.',
 };
 
 export const researchIdeas: ResearchIdea[] = [
   {
     id: 'idea-1',
-    title: 'Verified Adaptive Post-Hoc Explanations for Dense Object Detection',
+    title: 'Model-Free Controls for Explanations of Object Detectors',
     domain: 'Explainable AI',
     description:
-      'Benchmark Grad-CAM, G-CAME, D-CLOSE, and LIME on dense bounding box targets. Investigate metric bias toward Gaussian maps and implement an evaluate-then-escalate pipeline.',
+      'Compare explanation methods with controls that never query the detector, and test them on detectors with planted cues, where the evidence is known.',
   },
   {
     id: 'idea-2',
@@ -466,33 +527,33 @@ export const cvPipelineSteps: CVPipelineStep[] = [
 export const researchThemes: ResearchTheme[] = [
   {
     id: 'theme-1',
-    title: 'Explainable Computer Vision',
+    title: 'Explainability and Shortcut Learning',
     description:
-      'Developing methods to evaluate explanation faithfulness, benchmark saliency maps (Grad-CAM, G-CAME, D-CLOSE, LIME), and build quality-verified evaluate-then-escalate pipelines.',
+      'Testing explanation methods and their metrics against model-free controls and planted evidence, on object detectors and chest X-ray classifiers.',
     icon: '🔍',
-    tags: ['Grad-CAM', 'G-CAME', 'Faithfulness', 'Object Detection'],
+    tags: ['Object Detection', 'Chest X-Rays', 'Faithfulness', 'Planted Evidence'],
   },
   {
     id: 'theme-2',
-    title: 'Trustworthy & Ethical Visual Recognition',
+    title: 'Uncertainty and Reliability',
     description:
-      'Researching age-aware face and person detection (DeCNeC project at Fraunhofer SIT) to address acute dataset imbalances and safeguard underrepresented populations.',
+      'Studying how label noise shapes the uncertainty a model predicts, and how recognition performance differs across age groups.',
     icon: '🛡️',
-    tags: ['DeCNeC', 'YOLO', 'RF-DETR', 'Demographic Fairness'],
+    tags: ['Label Noise', 'Calibration', 'Age Estimation', 'DeCNeC'],
   },
   {
     id: 'theme-3',
-    title: 'Physics-Informed Neural Networks',
+    title: 'Physics-Informed Machine Learning',
     description:
-      'Embedding physical and epidemiological compartmental equations (SIR/SEIR models in NEC-DINNs) into deep learning loss landscapes for data-efficient forecasting.',
+      'Benchmarking physics-informed calibration of dengue transmission models across outbreaks.',
     icon: '⚛️',
-    tags: ['PINNs', 'DINNs', 'Dengue Forecasting', 'Dynamical Systems'],
+    tags: ['PINNs', 'Dengue', 'Calibration', 'Dynamical Systems'],
   },
   {
     id: 'theme-4',
-    title: 'Remote Sensing & Applied Vision',
+    title: 'Remote Sensing and Applied Vision',
     description:
-      'Translating deep learning into real-world environmental and public health impact, using multispectral UAV aerial surveillance to automate vector-control detection (Springer 2025).',
+      'Detecting small water bodies in multispectral UAV imagery to support vector control in tropical environments (Springer 2025).',
     icon: '🛰️',
     tags: ['Multispectral UAV', 'U-Net', 'Public Health', 'Springer 2025'],
   },

@@ -25,7 +25,7 @@ function CaseStudyCard({ project, isDark, onClick }: { project: Project; isDark:
             <span className={`px-3 py-1 text-[10px] font-mono tracking-widest uppercase rounded-full ${
               isDark ? 'bg-accent-500/10 text-accent-400 border border-accent-500/20' : 'bg-accent-50 text-accent-600 border border-accent-200'
             }`}>
-              Featured Case Study
+              Current Research
             </span>
             <div className="flex gap-2">
               {project.categories.slice(0, 2).map((cat) => (
@@ -148,14 +148,14 @@ function ProjectDetail({ project, isDark }: { project: Project; isDark: boolean 
         <h4 className={`text-sm font-semibold uppercase tracking-wider mb-3 mt-8 ${isDark ? 'text-surface-200/50' : 'text-surface-700/50'}`}>{t.projects.techStack}</h4>
         <div className="flex flex-wrap gap-2">{project.techStack.map((tech) => (<Chip key={tech} label={tech} isDark={isDark} size="md" />))}</div>
       </div>
-      <div className="flex gap-3 pt-6 border-t mt-6 border-surface-200/10 dark:border-surface-700/50">
-        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
+      {(project.githubUrl !== '#' || project.demoUrl !== '#') && <div className="flex gap-3 pt-6 border-t mt-6 border-surface-200/10 dark:border-surface-700/50">
+        {project.githubUrl !== '#' && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl transition-colors ${isDark ? 'bg-surface-800 text-surface-200 border border-surface-700 hover:bg-surface-700' : 'bg-surface-100 text-surface-900 border border-surface-200 hover:bg-surface-200'}`}
-        ><FiGithub size={18} /> {t.projects.github}</a>
-        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer"
+        ><FiGithub size={18} /> {t.projects.github}</a>}
+        {project.demoUrl !== '#' && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-500 hover:to-primary-400 shadow-lg shadow-primary-500/20 transition-all"
-        ><FiExternalLink size={18} /> {t.projects.liveDemo}</a>
-      </div>
+        ><FiExternalLink size={18} /> {t.projects.liveDemo}</a>}
+      </div>}
     </div>
   );
 }

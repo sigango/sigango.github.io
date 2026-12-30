@@ -1,6 +1,6 @@
 import { siteContent } from '../../data/content';
 import { FiGithub, FiLinkedin, FiMail, FiGlobe } from 'react-icons/fi';
-import { SiGooglescholar } from 'react-icons/si';
+import { SiGooglescholar, SiOrcid } from 'react-icons/si';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const iconMap = {
@@ -9,7 +9,7 @@ const iconMap = {
   scholar: SiGooglescholar,
   email: FiMail,
   website: FiGlobe,
-  orcid: SiGooglescholar,
+  orcid: SiOrcid,
 };
 
 export function Footer({ isDark }: { isDark: boolean }) {

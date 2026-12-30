@@ -20,7 +20,7 @@ export function EducationSection({ isDark }: { isDark: boolean }) {
         </AnimateOnScroll>
 
         {/* Formal Education Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {siteContent.education.map((edu, idx) => (
             <AnimateOnScroll key={edu.id} delay={0.1 + idx * 0.1}>
               <SpotlightCard isDark={isDark} className="h-full p-6 sm:p-8 flex flex-col justify-between">
